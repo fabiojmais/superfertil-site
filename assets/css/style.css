@@ -1,0 +1,1025 @@
+/* ========================================
+   SUPERFERTIL FERTILIZANTES - CSS COMPLETO
+   Versão Final - Logo, Footer e WhatsApp Corrigidos
+   ======================================== */
+
+/* ========================================
+   VARIÁVEIS E RESET
+   ======================================== */
+:root {
+    --primary-color: #C41E3A;
+    --secondary-color: #228B22;
+    --whatsapp-color: #25D366;
+    --dark-color: #1a1a2e;
+    --light-color: #f8f9fa;
+    --text-color: #333;
+    --gray-color: #6c757d;
+    --border-color: #dee2e6;
+    --shadow: 0 5px 20px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   PRELOADER
+   ======================================== */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   TOP BAR
+   ======================================== */
+.top-bar {
+    background: linear-gradient(135deg, var(--dark-color) 0%, #2d2d44 100%);
+    color: #ffffff;
+    padding: 12px 0;
+    font-size: 14px;
+    border-bottom: 2px solid rgba(37, 211, 102, 0.3);
+}
+
+.top-info {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.top-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.top-info span:hover {
+    color: var(--whatsapp-color);
+    transform: translateX(5px);
+}
+
+.top-info i {
+    color: var(--whatsapp-color);
+    font-size: 16px;
+}
+
+.top-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.top-social a {
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transition: var(--transition);
+}
+
+.top-social a:hover {
+    background: var(--whatsapp-color);
+    color: var(--dark-color);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   LOGO 3D - NÍTIDO E VISÍVEL
+   ======================================== */
+.logo-3d {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: var(--transition);
+    position: relative;
+}
+
+.logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    
+    /* Cores sólidas e vibrantes - SEM BLUR */
+    color: #ff3366;
+    text-shadow: 
+        2px 2px 0 #9a1828,
+        4px 4px 0 #9a1828,
+        6px 6px 0 #7a1220,
+        0 0 20px rgba(255, 51, 102, 0.5);
+    
+    transform: perspective(500px) rotateX(10deg);
+    transition: var(--transition);
+}
+
+/* Letra S em verde - NÍTIDA */
+.logo-text::first-letter {
+    color: #25D366;
+    font-size: 1.3em;
+    text-shadow: 
+        2px 2px 0 #1a6b1a,
+        4px 4px 0 #1a6b1a,
+        6px 6px 0 #0f4d0f,
+        0 0 20px rgba(37, 211, 102, 0.5);
+}
+
+.logo-subtext {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #25D366;
+    margin-top: 3px;
+    text-transform: uppercase;
+    text-shadow: 
+        1px 1px 0 #1a6b1a,
+        2px 2px 4px rgba(0, 0, 0, 0.5);
+    transform: perspective(500px) rotateX(10deg);
+    transition: var(--transition);
+}
+
+/* Hover - Mais brilho */
+.navbar-brand:hover .logo-text {
+    transform: perspective(500px) rotateX(10deg) translateY(-2px);
+    text-shadow: 
+        2px 2px 0 #9a1828,
+        4px 4px 0 #9a1828,
+        6px 6px 0 #7a1220,
+        8px 8px 0 #7a1220,
+        0 0 30px rgba(255, 51, 102, 0.8);
+}
+
+.navbar-brand:hover .logo-subtext {
+    transform: perspective(500px) rotateX(10deg) translateY(-2px);
+    color: #2ecc71;
+    text-shadow: 
+        1px 1px 0 #1a6b1a,
+        2px 2px 0 #1a6b1a,
+        0 0 20px rgba(37, 211, 102, 0.8);
+}
+
+/* Quando scrolled (fundo branco) */
+.navbar.scrolled .logo-text {
+    color: #C41E3A;
+    text-shadow: 
+        2px 2px 0 #9a1828,
+        4px 4px 0 #9a1828,
+        0 0 10px rgba(196, 30, 58, 0.3);
+    font-size: 24px;
+}
+
+.navbar.scrolled .logo-text::first-letter {
+    color: #228B22;
+    text-shadow: 
+        2px 2px 0 #1a6b1a,
+        4px 4px 0 #1a6b1a,
+        0 0 10px rgba(34, 139, 34, 0.3);
+}
+
+.navbar.scrolled .logo-subtext {
+    font-size: 9px;
+    color: #228B22;
+    text-shadow: 
+        1px 1px 0 #1a6b1a,
+        2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo Footer */
+.logo-footer .logo-text {
+    font-size: 26px;
+}
+
+.logo-footer .logo-subtext {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* Responsivo Logo */
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: 22px !important;
+    }
+    
+    .logo-subtext {
+        font-size: 8px !important;
+        letter-spacing: 2px !important;
+    }
+    
+    .navbar.scrolled .logo-text {
+        font-size: 20px !important;
+    }
+    
+    .navbar.scrolled .logo-subtext {
+        font-size: 7px !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse .logo-text {
+        font-size: 26px;
+    }
+    
+    .navbar-collapse .logo-subtext {
+        font-size: 9px;
+    }
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+.navbar {
+    padding: 15px 0;
+    transition: var(--transition);
+    background: rgba(26, 26, 46, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+    padding: 10px 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #ffffff !important;
+    margin: 0 15px;
+    position: relative;
+    transition: var(--transition);
+    padding: 8px 0;
+}
+
+.navbar.scrolled .nav-link {
+    color: var(--dark-color) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--whatsapp-color) !important;
+}
+
+.navbar.scrolled .nav-link:hover,
+.navbar.scrolled .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--whatsapp-color);
+    transition: width 0.3s ease;
+}
+
+.navbar.scrolled .nav-link::after {
+    background: var(--primary-color);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   BOTÃO WHATSAPP - DESTAQUE TOTAL
+   ======================================== */
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #ffffff !important;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-whatsapp::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+    z-index: -1;
+}
+
+.btn-whatsapp:hover::before {
+    left: 100%;
+}
+
+.btn-whatsapp:hover {
+    background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+    color: #ffffff !important;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+.btn-whatsapp:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.btn-whatsapp i {
+    font-size: 18px;
+    animation: whatsappPulse 2s ease-in-out infinite;
+}
+
+@keyframes whatsappPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.navbar.scrolled .btn-whatsapp {
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+}
+
+/* Navbar Toggler (Mobile) */
+.navbar-toggler {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1) !important;
+    transition: var(--transition);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+    background: rgba(255,255,255,0.2) !important;
+}
+
+.navbar.scrolled .navbar-toggler {
+    background: rgba(0,0,0,0.05) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-size: 100% 100%;
+}
+
+.navbar.scrolled .navbar-toggler-icon {
+    background-image: url("image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(26, 26, 46, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Menu Mobile */
+.navbar-collapse {
+    transition: var(--transition);
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(26, 26, 46, 0.98);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+    
+    .navbar.scrolled .navbar-collapse {
+        background: rgba(255, 255, 255, 0.98);
+    }
+    
+    .nav-link {
+        color: #ffffff !important;
+        padding: 12px 20px;
+        margin: 5px 0;
+        border-radius: 8px;
+        transition: var(--transition);
+    }
+    
+    .nav-link:hover {
+        background: rgba(37, 211, 102, 0.1);
+        color: var(--whatsapp-color) !important;
+    }
+    
+    .navbar.scrolled .nav-link {
+        color: var(--dark-color) !important;
+    }
+    
+    .navbar.scrolled .nav-link:hover {
+        background: rgba(196, 30, 58, 0.1);
+        color: var(--primary-color) !important;
+    }
+    
+    .btn-whatsapp {
+        margin-top: 10px;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero-section {
+    min-height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, rgba(26,26,46,0.95) 0%, rgba(196,30,58,0.85) 100%),
+                url('../images/hero-bg.jpg') center/cover no-repeat;
+    padding-top: 120px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+}
+
+.z-index-2 {
+    z-index: 2;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-content .lead {
+    font-size: 1.25rem;
+    opacity: 0.95;
+}
+
+.stat-box h3 {
+    font-size: 2.5rem;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+.page-header {
+    background: linear-gradient(135deg, rgba(26,26,46,0.95) 0%, rgba(196,30,58,0.85) 100%),
+                url('../images/page-header.jpg') center/cover no-repeat;
+    padding: 180px 0 80px;
+    position: relative;
+    margin-top: 0;
+}
+
+.page-header .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+/* ========================================
+   SECTIONS
+   ======================================== */
+.section-padding {
+    padding: 100px 0;
+}
+
+.subtitle {
+    display: block;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   FEATURE CARDS
+   ======================================== */
+.feature-card {
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.feature-icon-wrapper {
+    text-align: center;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2rem;
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotateY(360deg);
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: var(--transition);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(196, 30, 58, 0.4);
+    color: #fff;
+}
+
+.btn-outline-light {
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    border: 2px solid #fff;
+}
+
+.btn-outline-light:hover {
+    background: #fff;
+    color: var(--dark-color);
+}
+
+.btn-lg {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   PRODUCT CARDS
+   ======================================== */
+.product-card,
+.product-detail-card {
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.product-card:hover,
+.product-detail-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-image {
+    overflow: hidden;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-color);
+}
+
+.product-image img {
+    transition: var(--transition);
+    max-height: 200px;
+}
+
+.product-card:hover .product-image img,
+.product-detail-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+/* ========================================
+   MVV CARDS
+   ======================================== */
+.mvv-card {
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.mvv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.icon-wrapper {
+    transition: var(--transition);
+}
+
+.mvv-card:hover .icon-wrapper {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   NUMBER CARDS
+   ======================================== */
+.number-card {
+    background: #fff;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.number-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 80px 0;
+}
+
+/* ========================================
+   FOOTER CORRIGIDO - COMPACTO E ALINHADO
+   ======================================== */
+.footer {
+    background: var(--dark-color);
+    padding-top: 40px;
+    padding-bottom: 20px;
+}
+
+.footer-about img {
+    max-height: 50px;
+    width: auto;
+}
+
+.footer-about p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.footer h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--whatsapp-color);
+    padding-left: 5px;
+}
+
+.footer-contact ul li {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-contact i {
+    color: var(--whatsapp-color);
+    width: 20px;
+}
+
+.footer-hours ul li {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.footer-social a:hover {
+    background: var(--whatsapp-color);
+    transform: translateY(-3px);
+    color: var(--dark-color);
+}
+
+.footer hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 20px 0;
+}
+
+.footer .text-white-50 {
+    font-size: 12px;
+}
+
+/* ========================================
+   BACK TO TOP
+   ======================================== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+    box-shadow: var(--shadow);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--secondary-color);
+    transform: translateY(-5px);
+    color: #fff;
+}
+
+/* ========================================
+   CONTACT FORM
+   ======================================== */
+.contact-form-wrapper {
+    border: 1px solid var(--border-color);
+}
+
+.form-control,
+.form-select {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(196, 30, 58, 0.25);
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   MAP
+   ======================================== */
+.map-container {
+    height: 450px;
+}
+
+/* ========================================
+   CERT CARDS
+   ======================================== */
+.cert-card {
+    transition: var(--transition);
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 991px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .footer {
+        padding-top: 30px;
+        text-align: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+    
+    .footer-contact ul,
+    .footer-hours ul,
+    .footer-links ul {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content .lead {
+        font-size: 1rem;
+    }
+    
+    .section-padding {
+        padding: 60px 0;
+    }
+    
+    .page-header {
+        padding: 120px 0 60px;
+    }
+    
+    .top-bar {
+        display: none;
+    }
+    
+    .footer h5 {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+    
+    .footer-about p,
+    .footer-links a,
+    .footer-contact ul li,
+    .footer-hours ul li {
+        font-size: 12px;
+    }
+    
+    .btn-whatsapp {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
